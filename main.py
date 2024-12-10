@@ -3,6 +3,7 @@ import random
 import time
 import matplotlib.pyplot as plt
 import itertools
+import networkx as nx
 
 # Calculate the Euclidean distance between two cities
 def distance(city1, city2):
@@ -40,6 +41,7 @@ def nearest_neighbor(cities):
     return tour, total_distance
 
 # Brute force algorithm to solve TSP
+#trying every perm possible to solve TSP
 def brute_force(cities):
     n = len(cities)
     min_distance = float('inf')
@@ -61,9 +63,22 @@ def brute_force(cities):
 def generate_cities(num_cities):
     return [(random.uniform(0, 50), random.uniform(0, 50)) for _ in range(num_cities)]
 
+# Create graph using networkx
+def create_graph(cities):
+    G = nx.Graph()
+    for i, city in enumerate(cities):
+        G.add_node(i, pos=city)
+    
+    for i in range(len(cities)):
+        for j in range(i + 1, len(cities)):
+            dist = distance(cities[i], cities[j])
+            G.add_edge(i, j, weight=dist)
+    
+    return G
+
 # Performance evaluation and comparison with a smaller sample size
 def evaluate_performance():
-    cities_sizes = range(5, 11, 5)  # Reduce the sample size to 5, 10, 15, 20, 25
+    cities_sizes = range(5, 11, 5)  # Reduce the sample size to 5, 10, 15
     nn_times = []
     bf_times = []
     nn_distances = []
@@ -71,6 +86,7 @@ def evaluate_performance():
 
     for size in cities_sizes:
         cities = generate_cities(size)
+        G = create_graph(cities)
 
         # Nearest Neighbor Heuristic
         start_time = time.time()
@@ -110,5 +126,3 @@ def evaluate_performance():
 
 # Example usage
 evaluate_performance()
-
-
