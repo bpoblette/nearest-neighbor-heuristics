@@ -4,7 +4,6 @@ import matplotlib.pyplot as plt
 import networkx as nx
 from algorithms import *
 
-
 # Generate random cities
 def generate_cities(num_cities):
     return [(random.uniform(0, 50), random.uniform(0, 50)) for _ in range(num_cities)]
@@ -23,8 +22,8 @@ def create_graph(cities):
     return G
 
 # Performance evaluation and comparison with a smaller sample size
-def evaluate_performance():
-    cities_sizes = range(5, 11, 1)  # Reduce the sample size to 5, 10, 15
+def evaluate_performance(graph_size):
+    cities_sizes = range(5, graph_size, 1)  
     nn_times = []
     bf_times = []
     nn_distances = []
@@ -71,4 +70,8 @@ def evaluate_performance():
     plt.show()
 
 # Example usage
-evaluate_performance()
+# Note: 10 seems like the ideal input for max graph size. 
+# After this it begins to take too long to compute.
+# This is because permutations is O(n!) and nearest neighbor is O(n^2)
+max_graph_size = int(input("Enter a max graph size for testing: "))
+evaluate_performance(max_graph_size)
