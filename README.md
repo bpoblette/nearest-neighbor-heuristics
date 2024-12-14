@@ -13,10 +13,9 @@ For testing:
 You can run all the tests by typing **pytest** in the console
 Alternatively:
 You can run just the nearest neighbor tests with:
-* pytest tests/nearest_neighbor_test.py
-<div></div>
+1. pytest tests/nearest_neighbor_test.py
 To run the brute force (permutations) algorithm tests:
-* pytest tests/brute_force_test.py
+1. pytest tests/brute_force_test.py
 
 My computer also maxes out with a graph size of 10 for brute force. Thus to test how much higher an input size I could use I created
 **nearest_neighbor_analysis**
