@@ -10,12 +10,15 @@ After the file is done compiling, you will be shown two graphs:
 2. one that shows the time it took for each algorithm to compute the distance
 
 For testing:
-You can run all the tests by typing **pytest** in the console
+You can run all the tests by typing **pytest** in the console.
+
 Alternatively:
 You can run just the nearest neighbor tests with:
 1. pytest tests/nearest_neighbor_test.py
-"\n" To run the brute force (permutations) algorithm tests:
+
+To run the brute force (permutations) algorithm tests:
 1. pytest tests/brute_force_test.py
+
 
 My computer also maxes out with a graph size of 10 for brute force. Thus to test how much higher an input size I could use I created
 **nearest_neighbor_analysis**
