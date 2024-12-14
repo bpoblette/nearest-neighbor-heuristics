@@ -14,6 +14,7 @@ You can run all the tests by typing **pytest** in the console
 Alternatively:
 You can run just the nearest neighbor tests with:
 * pytest tests/nearest_neighbor_test.py
+<div></div>
 To run the brute force (permutations) algorithm tests:
 * pytest tests/brute_force_test.py
 
