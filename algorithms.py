@@ -13,7 +13,7 @@ def nearest_neighbor(cities):
     total_distance = 0
     
     #handles edge case where there is no city
-    if (cities == [] or len(cities) == 0):
+    if (cities == [] or n == 0):
         return tour, total_distance
     
     current_city = 0
