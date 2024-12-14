@@ -23,7 +23,7 @@ def create_graph(cities):
     return G
 
 def evaluate_performance():
-    cities_sizes = range(5, 25001, 10)  # Reduce the sample size to 5, 10, 15
+    cities_sizes = range(5, 1000, 10)  # Reduce the sample size to 5, 10, 15
     nn_times = []
     nn_distances = []
 
