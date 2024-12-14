@@ -4,7 +4,7 @@ Make sure you have pytest install in your environment.
 pip install pytest
 
 The evaluation.py contains the evaluation between both algorithms. Running that file will prompt you how big you want the graphs to get. 
-**I recommend you input 10, because perfomance begins to tank with anything higher.**
+**I recommend you input 11, because perfomance begins to tank with anything higher.**
 After the file is done compiling, you will be shown two graphs:
 1. one that shows the calculated distance by each algorithm
 2. one that shows the time it took for each algorithm to compute the distance
